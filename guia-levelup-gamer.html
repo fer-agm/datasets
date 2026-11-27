@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía Level-Up Gamer: correr, resolver problemas y subir a la nube</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#14202e;--sub:#4b5a6b;--line:#d5dde7;--acc:#0b6e99;--accbg:#e2f1f8;--warn:#9a4a07;--warnbg:#fdf0e1;--ok:#17653a;--okbg:#e3f4ea;--code:#101a26;--codeink:#dbe7f3}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1520;--card:#162131;--ink:#e6edf5;--sub:#9fb0c3;--line:#2a3a4f;--acc:#5db8e4;--accbg:#12303f;--warn:#f0b36b;--warnbg:#3a2a14;--ok:#7ad39f;--okbg:#143324;--code:#0a1019;--codeink:#cfe0f0}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+header{padding:2.2rem 1.2rem 1.4rem;max-width:960px;margin:0 auto}
+header h1{font:700 clamp(1.7rem,4vw,2.5rem)/1.15 Georgia,serif;margin:0 0 .5rem}
+header p{margin:0;color:var(--sub);max-width:60ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:960px;margin:0 auto;padding:.5rem 1.2rem;display:flex;gap:.4rem;overflow-x:auto}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:.3rem .75rem;border-radius:999px;font-size:.9rem;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{background:var(--accbg);border-color:var(--acc);outline:none}
+main{max-width:960px;margin:0 auto;padding:0 1.2rem 4rem}
+section{margin-top:2.6rem}
+h2{font:700 1.55rem/1.2 Georgia,serif;margin:0 0 .8rem}
+h3{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p{margin:.5rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:.8rem 0}
+.note,.warn,.ok{border-left:4px solid;padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:.9rem 0}
+.note{background:var(--accbg);border-color:var(--acc)}
+.warn{background:var(--warnbg);border-color:var(--warn)}
+.ok{background:var(--okbg);border-color:var(--ok)}
+pre{background:var(--code);color:var(--codeink);padding:.9rem 1rem;border-radius:8px;overflow-x:auto;font:.86rem/1.5 ui-monospace,Consolas,monospace;margin:.6rem 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--accbg);padding:.1em .35em;border-radius:4px}
+pre code{background:none;padding:0;font-size:inherit}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:.8rem 0}
+ol.steps>li{counter-increment:s;position:relative;padding:.1rem 0 .9rem 2.6rem}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.45rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--accbg)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:.5rem 0}
+summary{cursor:pointer;padding:.7rem 1rem;font-weight:600}
+summary:focus-visible{outline:2px solid var(--acc)}
+details>div{padding:0 1rem .8rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem}
+pre.diagram{line-height:1.3}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1>Guía de Level-Up Gamer</h1>
+<p>Cómo correr el proyecto, qué hacer cuando algo falla, respuestas a las dudas más comunes y cómo subirlo a la nube con AWS.</p>
+</header>
+<nav><div>
+<a href="#que-es">Qué es cada cosa</a><a href="#local">Correr local</a><a href="#roles">Roles y pruebas</a><a href="#problemas">Problemas</a><a href="#faq">Preguntas</a><a href="#nube">Subir a la nube</a><a href="#entrega">Antes de entregar</a>
+</div></nav>
+<main>
+
+<section id="que-es">
+<h2>Qué es cada cosa</h2>
+<pre class="diagram">NAVEGADOR (React)  ──►  BACKEND (Spring Boot)  ──►  BASE DE DATOS
+pantallas              reglas, seguridad (JWT),      guarda productos,
+puerto 5173            cálculo de IVA y pagos        usuarios y boletas
+                       puerto 8080                   (MySQL, o H2 en pruebas)</pre>
+<div class="two">
+<div class="card"><strong>backend/</strong><p>Proyecto Java. Expone la API en <code>/api/v1</code> y la documentación Swagger en <code>/swagger-ui.html</code>.</p></div>
+<div class="card"><strong>frontend/</strong><p>Tu tienda en React. Habla con el backend usando <code>fetch</code> y envía el token JWT en cada petición.</p></div>
+</div>
+<div class="note">Los dos proyectos corren <strong>al mismo tiempo</strong> y siempre se enciende primero el backend.</div>
+</section>
+
+<section id="local">
+<h2>Correr el proyecto en tu computador</h2>
+<h3>Requisitos (una sola vez)</h3>
+<table>
+<tr><th>Programa</th><th>Cómo comprobarlo</th></tr>
+<tr><td>Java 17 o superior</td><td><code>java -version</code></td></tr>
+<tr><td>Maven (o IntelliJ, que ya lo trae)</td><td><code>mvn -version</code></td></tr>
+<tr><td>Node.js 18 o superior</td><td><code>node -v</code></td></tr>
+<tr><td>MySQL 8 (solo si no usas el modo <code>dev</code>)</td><td>El servicio de MySQL debe estar encendido</td></tr>
+</table>
+
+<h3>Backend</h3>
+<ol class="steps">
+<li>Abre una terminal dentro de la carpeta <code>backend</code>.</li>
+<li><strong>Modo rápido, sin MySQL</strong> (los datos se borran al apagar):
+<pre><code>mvn clean spring-boot:run "-Dspring-boot.run.profiles=dev"</code></pre></li>
+<li><strong>Modo real, con MySQL</strong> (PowerShell):
+<pre><code>$env:DB_USER="root"
+$env:DB_PASSWORD="tu_clave"
+mvn clean spring-boot:run</code></pre>
+La base <code>levelup_gamer</code> se crea sola.</li>
+<li>Espera la línea <code>Started LevelupBackendApplication</code> y abre <a href="http://localhost:8080/swagger-ui.html">localhost:8080/swagger-ui.html</a>.</li>
+</ol>
+<div class="note">En IntelliJ: abre la carpeta <code>backend</code>, ejecuta <code>LevelupBackendApplication</code> y en <em>Edit Configurations → Active profiles</em> escribe <code>dev</code>.</div>
+
+<h3>Frontend</h3>
+<ol class="steps">
+<li>Abre <strong>otra</strong> terminal dentro de <code>frontend</code>.</li>
+<li><pre><code>npm install --legacy-peer-deps
+npm run dev</code></pre></li>
+<li>Abre <a href="http://localhost:5173">localhost:5173</a>.</li>
+</ol>
+
+<h3>Provocar una compra fallida</h3>
+<p>El pago es simulado. <code>1</code> aprueba siempre, <code>0</code> rechaza siempre y <code>0.7</code> aprueba el 70 % de las veces.</p>
+<pre><code>mvn clean spring-boot:run "-Dspring-boot.run.profiles=dev" "-Dspring-boot.run.arguments=--app.pago.tasa-exito=0"</code></pre>
+<p>Después compra como cliente: verás la pantalla roja con el botón para reintentar, y el stock no baja.</p>
+</section>
+
+<section id="roles">
+<h2>Roles y pruebas rápidas</h2>
+<table>
+<tr><th>Rol</th><th>Correo / clave</th><th>Qué debe ver</th></tr>
+<tr><td>Administrador</td><td>admin@levelup.cl / admin</td><td>Todo el panel y el CRUD completo</td></tr>
+<tr><td>Vendedor</td><td>vendedor@levelup.cl / vendedor</td><td>Solo Órdenes y Productos, en solo lectura</td></tr>
+<tr><td>Cliente</td><td>cliente@levelup.cl / cliente</td><td>Solo la tienda, sin panel</td></tr>
+<tr><td>Cliente Duoc</td><td>estudiante@duoc.cl / 123</td><td>La tienda con 20 % de descuento</td></tr>
+</table>
+<h3>Demostrar que la seguridad funciona</h3>
+<ol class="steps">
+<li>En Swagger, ejecuta <code>POST /api/v1/auth/login</code> con el vendedor y copia el <code>token</code>.</li>
+<li>Pulsa <em>Authorize</em> y pega el token.</li>
+<li>Ejecuta <code>DELETE /api/v1/productos/JM001</code>. Debe responder <strong>403</strong>, porque el vendedor no puede borrar.</li>
+</ol>
+</section>
+
+<section id="problemas">
+<h2>Problemas posibles y su solución</h2>
+<details><summary>«mvn» no se reconoce como comando</summary><div>
+<p>Maven no está instalado o no está en el PATH. <code>winget</code> no lo tiene, así que instálalo a mano: descarga el zip desde maven.apache.org, descomprímelo (por ejemplo en <code>C:\maven</code>) y agrega la carpeta <code>bin</code> al PATH. Cierra y abre la terminal. También puedes usar IntelliJ, que ya trae Maven.</p>
+<p>Si abriste PowerShell como administrador, ábrelo como usuario normal: a veces no comparte el mismo PATH.</p></div></details>
+<details><summary>bad class file / NoSuchFileException en <code>target</code></summary><div>
+<p>Quedaron archivos a medias en la carpeta <code>target</code>. Ejecuta con <code>clean</code> (<code>mvn clean spring-boot:run ...</code>). Si se repite, cierra VS Code antes de ejecutar Maven.</p></div></details>
+<details><summary>Archivos en rojo en VS Code, por ejemplo en <code>Usuario.builder()</code></summary><div>
+<p>Si <code>mvn clean compile</code> dice <code>BUILD SUCCESS</code>, el código está bien: es el editor, que no procesa Lombok.</p>
+<ul><li>Instala <em>Extension Pack for Java</em>.</li><li>Abre solo la carpeta <code>backend</code> (o <code>frontend</code>), no la carpeta grande.</li><li><code>Ctrl+Shift+P</code> → <em>Java: Clean Java Language Server Workspace</em> → <em>Restart and delete</em>.</li><li>En el frontend, falta <code>npm install --legacy-peer-deps</code>.</li></ul></div></details>
+<details><summary>Port 8080 was already in use</summary><div>
+<p>Ya hay otro backend corriendo (otra terminal o IntelliJ). Ciérralo, o usa <code>--server.port=8081</code> y cambia <code>VITE_API_URL</code> del frontend.</p></div></details>
+<details><summary>Error de conexión a MySQL (Communications link failure, Access denied)</summary><div>
+<p>MySQL está apagado, o el usuario y la clave no coinciden con <code>DB_USER</code> y <code>DB_PASSWORD</code>. Para probar sin MySQL usa el perfil <code>dev</code>.</p></div></details>
+<details><summary>El frontend dice «No se pudo conectar con el servidor»</summary><div>
+<p>El backend no está corriendo, o está en otro puerto. Revisa que la terminal del backend siga abierta y que Swagger abra en el navegador.</p></div></details>
+<details><summary>Error de CORS en la consola del navegador</summary><div>
+<p>El backend solo acepta peticiones desde <code>http://localhost:5173</code>. Si el frontend corre en otra dirección, define <code>CORS_ORIGINS</code> con esa dirección al arrancar el backend.</p></div></details>
+<details><summary>npm install falla con ERESOLVE</summary><div>
+<p>Es un conflicto de versiones que ya traía el proyecto. Usa siempre <code>npm install --legacy-peer-deps</code>.</p></div></details>
+<details><summary>Me saca de la sesión sola o aparece 401</summary><div>
+<p>El token dura 24 horas. Inicia sesión de nuevo. Si reiniciaste el backend con el perfil <code>dev</code>, los usuarios que creaste se borraron.</p></div></details>
+<details><summary>Aparece «Using generated security password» al arrancar</summary><div>
+<p>Es solo una advertencia de Spring. Tu aplicación no usa esa clave: el login real es con tus usuarios y JWT.</p></div></details>
+<details><summary>Un usuario nuevo no ve el panel de administración</summary><div>
+<p>Es lo correcto: el registro público siempre crea un <strong>Cliente</strong>. Un administrador debe cambiarle el rol en <em>Usuarios → Editar</em>.</p></div></details>
+<details><summary>git push: «src refspec origin does not match any»</summary><div>
+<p>Escribiste <code>origin origin</code>. El comando es <code>git push --set-upstream origin main</code>, con el nombre real de tu rama al final. Si no has hecho ningún commit, haz primero <code>git add .</code> y <code>git commit -m "mensaje"</code>.</p></div></details>
+<details><summary>No puedo eliminar un producto o una categoría</summary><div>
+<p>Es una regla del sistema: no se elimina un producto con ventas ni una categoría con productos (error 409). Deja el producto sin stock o mueve los productos a otra categoría.</p></div></details>
+</section>
+
+<section id="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Puedo entregar usando H2 en vez de MySQL?</summary><div><p>El Anexo 1 pide una base de datos relacional configurada (MySQL, Oracle Cloud o Firebase). H2 sirve para probar, pero para la entrega conviene mostrar MySQL. Confírmalo con tu docente.</p></div></details>
+<details><summary>¿Dónde veo los datos guardados?</summary><div><p>Con MySQL, usa MySQL Workbench o DBeaver y conéctate a <code>levelup_gamer</code>. Las tablas son <code>usuario</code>, <code>categoria</code>, <code>producto</code>, <code>boleta</code> y <code>detalle_boleta</code>.</p></div></details>
+<details><summary>¿El pago es real?</summary><div><p>No. Es una simulación que decide al azar según <code>app.pago.tasa-exito</code>.</p></div></details>
+<details><summary>¿Por qué el IVA se suma al precio?</summary><div><p>El proyecto trata los precios del catálogo como netos y suma 19 %. Si tus precios ya lo incluyen, hay que desglosarlo; el cálculo está en <code>CalculadoraTotales.java</code> y <code>pricing.js</code>.</p></div></details>
+<details><summary>¿Se pueden guardar contraseñas en el código?</summary><div><p>No. Se pasan por variables de entorno (<code>DB_PASSWORD</code>, <code>JWT_SECRET</code>). En la base las contraseñas de los usuarios se guardan cifradas con BCrypt.</p></div></details>
+<details><summary>¿Por qué el cliente debe iniciar sesión para pagar?</summary><div><p>Para que cada boleta quede asociada a un usuario y el cliente solo vea las suyas.</p></div></details>
+<details><summary>¿Cómo sé si mi código funciona sin abrir el navegador?</summary><div><p>Ejecuta <code>mvn test</code> en el backend. Revisa las pruebas de totales y de permisos por rol. Ten presente que no cubren todo el sistema.</p></div></details>
+</section>
+
+<section id="nube">
+<h2>Subirlo a la nube con AWS</h2>
+<div class="ok"><strong>Sí se puede.</strong> Que los repositorios estén en GitHub no hace falta para correrlo, pero sirve como origen del código. Necesitas tres cosas: un lugar para el backend, otro para el frontend y una base de datos accesible desde el backend.</div>
+<div class="warn">GitHub no ejecuta aplicaciones: guarda el código. Para que corra «en cualquier lado» necesitas un servidor que lo ejecute (AWS u otro). También debes saber que AWS puede cobrar, y que si tu curso usa <em>AWS Academy Learner Lab</em> hay límites: la sesión se apaga, las credenciales cambian y la IP pública puede cambiar al reiniciar. Revisa precios y el nivel gratuito antes de crear recursos.</div>
+
+<h3>Ruta A: todo en una sola máquina EC2 (la más simple)</h3>
+<p>Una máquina virtual ejecuta el backend y sirve el frontend con nginx. Como ambos salen de la misma dirección, no hay problemas de CORS.</p>
+<ol class="steps">
+<li><strong>Prepara el frontend.</strong> Crea <code>frontend/.env</code> con <code>VITE_API_URL=/api/v1</code> y ejecuta <code>npm run build</code>. Se genera la carpeta <code>dist</code>.</li>
+<li><strong>Prepara el backend.</strong> En <code>backend</code>: <code>mvn clean package -DskipTests</code>. Se genera <code>target/levelup-backend-1.0.0.jar</code>.</li>
+<li><strong>Crea la base.</strong> En RDS crea una instancia MySQL pequeña. Déjala sin acceso público y permite el puerto 3306 solo desde el grupo de seguridad de la EC2. Anota el endpoint, el usuario y la clave. (Para una demo puedes instalar MySQL dentro de la misma EC2 y ahorrarte RDS.)</li>
+<li><strong>Crea la EC2.</strong> Amazon Linux 2023, tipo pequeño. En el grupo de seguridad abre el puerto 80 (HTTP) al público y el 22 (SSH) solo para tu IP. <em>No</em> abras el 8080.</li>
+<li><strong>Instala lo necesario</strong> conectado por SSH:
+<pre><code>sudo dnf install -y java-17-amazon-corretto nginx
+sudo systemctl enable --now nginx</code></pre></li>
+<li><strong>Sube los archivos</strong> desde tu computador (reemplaza la ruta de la llave y la dirección):
+<pre><code>scp -i llave.pem backend/target/levelup-backend-1.0.0.jar ec2-user@TU_IP:~
+scp -i llave.pem -r frontend/dist ec2-user@TU_IP:~
+# en la EC2:
+sudo mkdir -p /usr/share/nginx/levelup &amp;&amp; sudo cp -r ~/dist/* /usr/share/nginx/levelup/</code></pre></li>
+<li><strong>Configura nginx.</strong> Crea <code>/etc/nginx/conf.d/levelup.conf</code> (y quita el bloque <code>server</code> por defecto de <code>/etc/nginx/nginx.conf</code> si choca):
+<pre><code>server {
+  listen 80;
+  root /usr/share/nginx/levelup;
+  location /api/ { proxy_pass http://127.0.0.1:8080; }
+  location / { try_files $uri /index.html; }
+}</code></pre></li>
+<li><strong>Deja el backend como servicio.</strong> Crea <code>/etc/systemd/system/levelup.service</code>:
+<pre><code>[Service]
+User=ec2-user
+Environment=DB_URL=jdbc:mysql://ENDPOINT_RDS:3306/levelup_gamer?createDatabaseIfNotExist=true&amp;useSSL=false&amp;allowPublicKeyRetrieval=true
+Environment=DB_USER=admin
+Environment=DB_PASSWORD=CLAVE_RDS
+Environment=JWT_SECRET=UNA_FRASE_LARGA_Y_ALEATORIA_DE_40_CARACTERES_O_MAS
+ExecStart=/usr/bin/java -jar /home/ec2-user/levelup-backend-1.0.0.jar
+Restart=always
+[Install]
+WantedBy=multi-user.target</code></pre>
+<pre><code>sudo systemctl daemon-reload
+sudo systemctl enable --now levelup
+sudo systemctl restart nginx</code></pre></li>
+<li><strong>Prueba</strong> abriendo <code>http://TU_IP</code> en el navegador. Si falla, mira los registros: <code>sudo journalctl -u levelup -f</code>.</li>
+</ol>
+<div class="note">Esta ruta usa HTTP, sin candado. Para HTTPS necesitas un dominio y un certificado (por ejemplo, Certbot con nginx).</div>
+
+<h3>Ruta B: servicios gestionados por separado</h3>
+<table>
+<tr><th>Pieza</th><th>Servicio AWS</th><th>Detalle</th></tr>
+<tr><td>Frontend</td><td>AWS Amplify Hosting, o S3 + CloudFront</td><td>Amplify se conecta al repositorio de GitHub y compila solo. Define <code>VITE_API_URL</code> con la dirección <strong>HTTPS</strong> del backend. Para que el enrutador de React funcione, redirige todas las rutas a <code>/index.html</code>.</td></tr>
+<tr><td>Backend</td><td>Elastic Beanstalk (plataforma Java 17) o EC2</td><td>Sube el <code>.jar</code>. En Beanstalk define <code>SERVER_PORT=5000</code>, porque ahí la aplicación debe escuchar el puerto 5000.</td></tr>
+<tr><td>Base de datos</td><td>RDS MySQL</td><td>Variables <code>DB_URL</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>.</td></tr>
+</table>
+<div class="warn"><strong>Trampa habitual:</strong> si el frontend está en HTTPS y el backend en HTTP, el navegador bloquea las llamadas (contenido mixto). El backend también necesita HTTPS: un balanceador con certificado de ACM (requiere dominio) o CloudFront delante del backend. Además, define <code>CORS_ORIGINS</code> con la dirección exacta del frontend.</div>
+
+<h3>Antes de dejarlo público</h3>
+<ul>
+<li><strong>Cambia las claves de los usuarios de prueba</strong> (<code>admin/admin</code> es público en esta guía) o bórralos y crea los tuyos.</li>
+<li>Usa un <code>JWT_SECRET</code> propio, largo y secreto.</li>
+<li>No uses el perfil <code>dev</code> en la nube: pierde los datos al reiniciar.</li>
+<li>No subas contraseñas ni llaves <code>.pem</code> a GitHub.</li>
+<li>Apaga o elimina los recursos al terminar para no seguir pagando.</li>
+</ul>
+<div class="note">Estos pasos son la ruta estándar, pero no los he probado en tu cuenta de AWS. Si algo no calza (versiones del panel, permisos de tu cuenta), pásame el mensaje exacto y lo resolvemos.</div>
+<p>Alternativas fuera de AWS con pasos más cortos: Render o Railway pueden desplegar ambos repositorios directamente desde GitHub.</p>
+</section>
+
+<section id="entrega">
+<h2>Antes de entregar</h2>
+<ul>
+<li>Backend y frontend en <strong>dos repositorios públicos</strong> de GitHub, con commits claros y repartidos entre el equipo.</li>
+<li>Cada proyecto comprimido por separado.</li>
+<li>Ejecuta <code>mvn test</code> y confirma que el backend arranca con MySQL.</li>
+<li>Pantallazos del manual y de la documentación de API: Swagger, login, compra exitosa, compra fallida y los paneles de vendedor y administrador.</li>
+<li>ERS revisado y terminado por el equipo.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
